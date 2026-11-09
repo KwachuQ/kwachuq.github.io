@@ -1,1308 +1,659 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Łukasz Kwaśniewski — Data Engineer, Data Analyst & Python Developer | lukaszkwasniewski.dev</title>
+  <title>Łukasz Kwaśniewski — AI Solutions Engineer</title>
   <meta name="description"
-    content="Portfolio of Łukasz Kwaśniewski – Data Engineer and Data Analyst specializing in Python, ETL pipelines, and football analytics. lukaszkwasniewski.dev">
+    content="Łukasz Kwaśniewski, AI Solutions Engineer. Od procesu do działającego wdrożenia AI i automatyzacji: w zakupach, sprzedaży i obsłudze klienta. 15 lat doświadczenia w biznesie.">
+  <link rel="canonical" href="https://lukaszkwasniewski.dev/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:url" content="https://lukaszkwasniewski.dev/">
+  <meta property="og:title" content="Łukasz Kwaśniewski — AI Solutions Engineer">
+  <meta property="og:description"
+    content="Od procesu do działającego wdrożenia AI i automatyzacji.">
+  <meta property="og:image" content="https://lukaszkwasniewski.dev/assets/lukasz.jpg">
+
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0f14'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='monospace' font-size='28' font-weight='700' fill='%2322c55e'%3ELK%3C/text%3E%3C/svg%3E">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <style>
-    /* ── Reset & Base ─────────────────────────────────── */
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --bg: #0f1117;
-      --bg-card: #1a1d27;
-      --bg-card-hover: #21242f;
-      --border: #2a2d3a;
-      --text: #e1e4ed;
-      --text-dim: #8b8fa3;
-      --accent: #22C55E;
-      --accent-2: #00C9A7;
-      --accent-3: #FF6B6B;
-      --accent-4: #FFD93D;
-      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --mono: 'JetBrains Mono', 'Fira Code', monospace;
-      --max-w: 1120px;
-      --radius: 12px;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: var(--font);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      transition: color .2s;
-    }
-
-    a:hover {
-      color: #4ade80;
-    }
-
-    .container {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    section {
-      padding: 80px 0;
-    }
-
-    h2.section-title {
-      font-size: 1.85rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      position: relative;
-      display: inline-block;
-    }
-
-    h2.section-title::after {
-      content: '';
-      position: absolute;
-      bottom: -6px;
-      left: 0;
-      width: 48px;
-      height: 3px;
-      background: var(--accent);
-      border-radius: 2px;
-    }
-
-    .section-subtitle {
-      color: var(--text-dim);
-      margin-bottom: 48px;
-      font-size: .95rem;
-    }
-
-    /* ── Navigation ───────────────────────────────────── */
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      background: rgba(15, 17, 23, .85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    nav .container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-    }
-
-    nav .logo {
-      font-weight: 700;
-      font-size: 1.15rem;
-      color: var(--text);
-      font-family: var(--mono);
-    }
-
-    nav .logo span {
-      color: var(--accent);
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 32px;
-    }
-
-    nav ul li a {
-      color: var(--text-dim);
-      font-size: .875rem;
-      font-weight: 500;
-      transition: color .2s;
-    }
-
-    nav ul li a:hover {
-      color: var(--text);
-    }
-
-    .nav-toggle {
-      display: none;
-      background: none;
-      border: none;
-      color: var(--text);
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
-
-    /* ── Hero ─────────────────────────────────────────── */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding-top: 64px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(34, 197, 94, .12) 0%, transparent 70%);
-      top: -100px;
-      right: -200px;
-      pointer-events: none;
-    }
-
-    .hero::after {
-      content: '';
-      position: absolute;
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(0, 201, 167, .08) 0%, transparent 70%);
-      bottom: -50px;
-      left: -100px;
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-greeting {
-      font-family: var(--mono);
-      color: var(--accent);
-      font-size: .95rem;
-      margin-bottom: 12px;
-      display: block;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.8rem);
-      font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 8px;
-    }
-
-    .hero h1 .highlight {
-      color: var(--accent);
-    }
-
-    .hero .tagline {
-      font-size: clamp(1rem, 2.5vw, 1.35rem);
-      color: var(--text-dim);
-      font-weight: 400;
-      margin-bottom: 24px;
-    }
-
-    .hero .bio {
-      max-width: 800px;
-      color: var(--text-dim);
-      font-size: .95rem;
-      margin-bottom: 36px;
-      line-height: 1.8;
-      text-align: justify;
-    }
-
-    .hero .bio strong {
-      color: #fff;
-    }
-
-    .hero-links {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 28px;
-      border-radius: 8px;
-      font-size: .9rem;
-      font-weight: 600;
-      transition: all .25s;
-      border: none;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: #16a34a;
-      color: #fff;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 24px rgba(34, 197, 94, .3);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1.5px solid var(--border);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    /* ── About ────────────────────────────────────────── */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      align-items: start;
-    }
-
-    .about-text p {
-      color: var(--text-dim);
-      margin-bottom: 16px;
-      font-size: .95rem;
-      text-align: justify;
-    }
-
-    .about-text p strong {
-      color: #fff;
-    }
-
-    .about-highlights {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .highlight-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      text-align: center;
-      transition: border-color .3s, transform .3s;
-    }
-
-    .highlight-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-4px);
-    }
-
-    .highlight-card .number {
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--accent);
-      display: block;
-      font-family: var(--mono);
-    }
-
-    .highlight-card .label {
-      font-size: .8rem;
-      color: var(--text-dim);
-      margin-top: 4px;
-      text-transform: uppercase;
-      letter-spacing: .5px;
-    }
-
-    /* ── Skills ────────────────────────────────────────── */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-    }
-
-    .skill-category {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      transition: border-color .3s, transform .3s;
-    }
-
-    .skill-category:hover {
-      border-color: var(--accent);
-      transform: translateY(-4px);
-    }
-
-    .skill-category h3 {
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .skill-category h3 i {
-      font-size: 1.1rem;
-      width: 24px;
-      text-align: center;
-    }
-
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .skill-tag {
-      background: rgba(34, 197, 94, .1);
-      color: var(--accent);
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: .8rem;
-      font-weight: 500;
-      border: 1px solid rgba(34, 197, 94, .2);
-      transition: all .2s;
-    }
-
-    .skill-tag:hover {
-      background: rgba(34, 197, 94, .2);
-      border-color: var(--accent);
-    }
-
-    .skill-cat-de h3 i {
-      color: var(--accent);
-    }
-
-    .skill-cat-py h3 i {
-      color: var(--accent-2);
-    }
-
-    .skill-cat-py .skill-tag {
-      background: rgba(0, 201, 167, .1);
-      color: var(--accent-2);
-      border-color: rgba(0, 201, 167, .2);
-    }
-
-    .skill-cat-py .skill-tag:hover {
-      background: rgba(0, 201, 167, .2);
-      border-color: var(--accent-2);
-    }
-
-    .skill-cat-web h3 i {
-      color: var(--accent-3);
-    }
-
-    .skill-cat-web .skill-tag {
-      background: rgba(255, 107, 107, .1);
-      color: var(--accent-3);
-      border-color: rgba(255, 107, 107, .2);
-    }
-
-    .skill-cat-web .skill-tag:hover {
-      background: rgba(255, 107, 107, .2);
-      border-color: var(--accent-3);
-    }
-
-    .skill-cat-devops h3 i {
-      color: var(--accent-4);
-    }
-
-    .skill-cat-devops .skill-tag {
-      background: rgba(255, 217, 61, .1);
-      color: var(--accent-4);
-      border-color: rgba(255, 217, 61, .2);
-    }
-
-    .skill-cat-devops .skill-tag:hover {
-      background: rgba(255, 217, 61, .2);
-      border-color: var(--accent-4);
-    }
-
-    /* ── Projects ──────────────────────────────────────── */
-    #projects {
-      background: linear-gradient(180deg, var(--bg) 0%, #12141c 100%);
-    }
-
-    .projects-list {
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
-
-    .project-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: border-color .3s, transform .3s, box-shadow .3s;
-    }
-
-    .project-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-4px);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, .3);
-    }
-
-    .project-card-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: 340px;
-    }
-
-    .project-info {
-      padding: 36px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .project-label {
-      font-family: var(--mono);
-      font-size: .75rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      margin-bottom: 8px;
-    }
-
-    .project-info h3 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .project-info p {
-      color: var(--text-dim);
-      font-size: .9rem;
-      margin-bottom: 20px;
-      line-height: 1.7;
-    }
-
-    .project-tech {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-
-    .project-tech span {
-      font-family: var(--mono);
-      font-size: .72rem;
-      padding: 4px 12px;
-      border-radius: 4px;
-      background: rgba(34, 197, 94, .08);
-      color: var(--text-dim);
-      border: 1px solid var(--border);
-    }
-
-    .project-links {
-      display: flex;
-      gap: 16px;
-    }
-
-    .project-links a {
-      font-size: .85rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .project-visual {
-      background: var(--bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 32px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .project-visual::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      opacity: .06;
-    }
-
-    .project-diagram {
-      font-family: var(--mono);
-      font-size: .75rem;
-      color: var(--text-dim);
-      line-height: 1.9;
-      white-space: pre;
-      position: relative;
-      z-index: 1;
-    }
-
-    .project-diagram .accent {
-      color: var(--accent);
-    }
-
-    .project-diagram .green {
-      color: var(--accent-2);
-    }
-
-    .project-diagram .red {
-      color: var(--accent-3);
-    }
-
-    .project-diagram .yellow {
-      color: var(--accent-4);
-    }
-
-    .project-diagram .dim {
-      color: #555;
-    }
-
-    /* ── GitHub Activity ───────────────────────────────── */
-    .github-section {
-      text-align: center;
-    }
-
-    .github-stats {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      flex-wrap: wrap;
-      margin-bottom: 36px;
-    }
-
-    .github-stat {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px 40px;
-      min-width: 180px;
-      transition: border-color .3s, transform .3s;
-    }
-
-    .github-stat:hover {
-      border-color: var(--accent);
-      transform: translateY(-4px);
-    }
-
-    .github-stat .number {
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: var(--accent);
-      font-family: var(--mono);
-      display: block;
-    }
-
-    .github-stat .label {
-      color: var(--text-dim);
-      font-size: .8rem;
-      text-transform: uppercase;
-      letter-spacing: .5px;
-      margin-top: 4px;
-    }
-
-    .github-graph {
-      margin-top: 32px;
-    }
-
-    .github-graph img {
-      max-width: 100%;
-      border-radius: var(--radius);
-    }
-
-    /* ── Footer ────────────────────────────────────────── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 40px 0;
-      text-align: center;
-    }
-
-    footer .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      margin-bottom: 16px;
-    }
-
-    footer .footer-links a {
-      color: var(--text-dim);
-      font-size: 1.2rem;
-      transition: color .2s, transform .2s;
-    }
-
-    footer .footer-links a:hover {
-      color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    footer p {
-      color: var(--text-dim);
-      font-size: .8rem;
-    }
-
-    /* ── Responsive ────────────────────────────────────── */
-    @media (max-width: 900px) {
-      .project-card-inner {
-        grid-template-columns: 1fr;
-      }
-
-      .project-visual {
-        min-height: 200px;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 640px) {
-      section {
-        padding: 60px 0;
-      }
-
-      nav ul {
-        display: none;
-      }
-
-      nav ul.open {
-        display: flex;
-        flex-direction: column;
-        position: absolute;
-        top: 64px;
-        left: 0;
-        right: 0;
-        background: rgba(15, 17, 23, .97);
-        backdrop-filter: blur(12px);
-        padding: 24px;
-        gap: 16px;
-        border-bottom: 1px solid var(--border);
-      }
-
-      .nav-toggle {
-        display: block;
-      }
-
-      .about-highlights {
-        grid-template-columns: 1fr;
-      }
-
-      .skills-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .github-stats {
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .hero-links {
-        flex-direction: column;
-      }
-
-      .btn {
-        justify-content: center;
-      }
-    }
-
-    /* ── Contact Form ──────────────────────────────────── */
-    .contact-form {
-      max-width: 520px;
-      margin: 32px auto 0;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      text-align: left;
-    }
-
-    .contact-form input,
-    .contact-form textarea {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 16px;
-      color: var(--text);
-      font-family: var(--font);
-      font-size: .9rem;
-      transition: border-color .2s;
-      resize: vertical;
-    }
-
-    .contact-form input:focus,
-    .contact-form textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .contact-form input::placeholder,
-    .contact-form textarea::placeholder {
-      color: var(--text-dim);
-    }
-
-    /* ── Animations ────────────────────────────────────── */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity .6s ease, transform .6s ease;
-    }
-
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Łukasz Kwaśniewski",
+    "jobTitle": "AI Solutions Engineer",
+    "url": "https://lukaszkwasniewski.dev/",
+    "image": "https://lukaszkwasniewski.dev/assets/lukasz.jpg",
+    "email": "mailto:lkwasniewskii@gmail.com",
+    "sameAs": [
+      "https://www.linkedin.com/in/lukasz-kwasniewskii",
+      "https://github.com/KwachuQ"
+    ]
+  }
+  </script>
 </head>
 
 <body>
-  <!-- ─── Navigation ──────────────────────────────────── -->
-  <nav>
+  <a class="skip-link" href="#tresc">Przejdź do treści</a>
+
+  <!-- ─── Menu ────────────────────────────────────────── -->
+  <nav aria-label="Główne menu">
     <div class="container">
-      <a href="#" class="logo">&lt;<span>LK</span>/&gt;</a>
-      <button class="nav-toggle" aria-label="Toggle menu">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-      <ul id="nav-menu">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#github">GitHub</a></li>
-        <li><a href="#contact">Contact</a></li>
+      <a href="#" class="logo" aria-label="Łukasz Kwaśniewski, początek strony">&lt;<span>LK</span>/&gt;</a>
+      <ul class="nav-links">
+        <li><a href="#obecnie">Obecnie</a></li>
+        <li><a href="#projekty">Projekty</a></li>
+        <li><a href="#proces">Proces</a></li>
+        <li><a href="#o-mnie">O mnie</a></li>
       </ul>
+      <a href="#kontakt" class="btn btn-primary btn-small">Porozmawiajmy</a>
     </div>
   </nav>
 
-  <!-- ─── Hero ────────────────────────────────────────── -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-content">
-        <span class="hero-greeting">Hi, my name is</span>
-        <h1>Łukasz <span class="highlight">Kwaśniewski</span></h1>
-        <p class="tagline">Python Developer &bull; AI SDLC &bull; Data Analytics &bull; Data Engineering</p>
-        <div class="bio">
-          <p>
-            I'm a <strong>professional trader</strong> with years of experience in the financial markets. While my
-            day-to-day career is
-            focused on trading, I have developed a strong passion for <strong>software development</strong> and
-            <strong>data engineering</strong> — driven
-            by a desire to solve
-            real problems with code.
-          </p>
-          <p style="margin-top: 12px;">
-            My projects reflect two things:
-          </p>
-          <ul style="margin-top: 8px; margin-bottom: 12px; margin-left: 20px;">
-            <li style="margin-bottom: 4px;"><strong>Trading performance analysis</strong></li>
-            <li><strong>Football analytics</strong></li>
-          </ul>
-          <p>
-            I've built production-grade data pipelines and interactive dashboards from scratch using
-            <strong>Python</strong> and its
-            ecosystem. I also
-            leverage <strong>AI coding agents</strong> to architect and ship <strong>full-stack applications</strong> —
-            combining domain expertise with
-            modern AI-assisted development
-            workflows.
-          </p>
-          <p style="margin-top: 12px;">
-            I'm looking for opportunities in <strong>Data Engineering</strong> or <strong>Python Development</strong>
-            where I can apply my <strong>analytical
-              mindset</strong>, self-taught programming skills, and relentless drive to learn and ship quality software.
-          </p>
-        </div>
-        <div class="hero-links">
-          <a href="#projects" class="btn btn-primary">
-            <i class="fa-solid fa-code"></i> View Projects
-          </a>
-          <a href="https://github.com/KwachuQ" target="_blank" rel="noopener" class="btn btn-outline">
-            <i class="fa-brands fa-github"></i> GitHub Profile
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <main id="tresc">
 
-  <!-- ─── About ───────────────────────────────────────── -->
-  <section id="about">
-    <div class="container">
-      <h2 class="section-title fade-in">About Me</h2>
-      <p class="section-subtitle fade-in">Background &amp; motivation</p>
-      <div class="about-grid">
-        <div class="about-text fade-in">
-          <p>
-            My professional path started well outside tech, across trading, insurance, and business operations, where I
-            developed strong <strong>analytical instincts</strong>, a structured approach to problem-solving, and
-            confidence in making decisions under pressure. Over time, that foundation led me into programming and data
-            work, because software gave me a practical way to turn complex processes into systems that are measurable,
-            scalable, and easier to improve.
-          </p>
-          <p>
-            Today, that transition is being strengthened through formal engineering development. Through the
-            <strong>EPAM Python Engineering program</strong>, I am deepening my skills in backend development, database
-            design, cloud fundamentals, engineering standards, and AI-supported delivery practices in a professional,
-            production-oriented environment. At the same time, I am participating in <strong>AI/Run Mission 2026: Build
-              Your AI Factory</strong>, which focuses on building hands-on fluency in AI-powered software delivery,
-            cross-role collaboration, and AI Factory ways of working aligned with EPAM’s Frontier-level AI maturity
-            model.
-          </p>
-          <p>
-            What motivates me most is building practical tools around workflows I understand deeply. That has led me to
-            create projects in trading analytics, football data, and automation, where I combine Python, SQL,
-            dashboards, and full-stack development to solve real problems and turn raw data into useful insight. I am
-            looking for opportunities in <strong>Data Engineering, Data Analysis, or Python development</strong> where I
-            can keep growing as an engineer while contributing with ownership, curiosity, and a strong analytical
-            mindset.
-          </p>
+    <!-- ─── Pierwszy ekran ──────────────────────────────── -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">Łukasz Kwaśniewski · AI Solutions Engineer</span>
+            <h1>Od procesu do działającego wdrożenia <em>AI i&nbsp;automatyzacji.</em></h1>
+            <p class="hero-lead">
+              Na co dzień wdrażam AI i automatyzację w firmie dystrybucyjnej: w zakupach, sprzedaży
+              i obsłudze klienta. Wcześniej przez <strong>15 lat</strong> pracowałem w ubezpieczeniach,
+              zarządzaniu i na rynkach finansowych, więc procesy biznesowe znam od środka.
+            </p>
+            <div class="hero-actions">
+              <a href="#kontakt" class="btn btn-primary">Porozmawiajmy</a>
+              <a href="#obecnie" class="btn btn-outline">Zobacz, nad czym pracuję</a>
+            </div>
+          </div>
+          <figure class="hero-photo">
+            <picture>
+              <source srcset="assets/lukasz.webp" type="image/webp">
+              <img src="assets/lukasz.jpg" alt="Łukasz Kwaśniewski" width="437" height="433">
+            </picture>
+            <figcaption>Biznes · Dane · AI</figcaption>
+          </figure>
         </div>
-        <div class="about-highlights fade-in">
-          <div class="highlight-card">
-            <span class="number">4</span>
-            <span class="label">Public Projects</span>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-number"><b>10</b> projektów</span>
+            <span class="stat-label">z zakresu AI i automatyzacji prowadzę równolegle w jednej firmie</span>
           </div>
-          <div class="highlight-card">
-            <span class="number">263+</span>
-            <span class="label">Contributions (last year)</span>
+          <div class="stat">
+            <span class="stat-number">2 h <b>→</b> 15 min</span>
+            <span class="stat-label">tak skróciłem własną codzienną pracę dzięki automatyzacji</span>
           </div>
-          <div class="highlight-card">
-            <span class="number">7+</span>
-            <span class="label">Technologies Used</span>
+          <div class="stat">
+            <span class="stat-number"><b>9</b> agentów AI</span>
+            <span class="stat-label">w jednym systemie, a wynik dwukrotnie zatwierdza człowiek</span>
           </div>
-          <div class="highlight-card">
-            <span class="number">2</span>
-            <span class="label">Live Deployment</span>
+          <div class="stat">
+            <span class="stat-number"><b>15</b> lat</span>
+            <span class="stat-label">doświadczenia w ubezpieczeniach, zarządzaniu i finansach</span>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ─── Skills ──────────────────────────────────────── -->
-  <section id="skills">
-    <div class="container">
-      <h2 class="section-title fade-in">Technical Skills</h2>
-      <p class="section-subtitle fade-in">Technologies I work with across my projects</p>
-      <div class="skills-grid">
-        <div class="skill-category skill-cat-de fade-in">
-          <h3><i class="fa-solid fa-database"></i> Data Engineering</h3>
-          <div class="skill-tags">
-            <span class="skill-tag">Apache Airflow</span>
-            <span class="skill-tag">dbt</span>
-            <span class="skill-tag">PostgreSQL</span>
-            <span class="skill-tag">MinIO / S3</span>
-            <span class="skill-tag">ETL / ELT</span>
-            <span class="skill-tag">Medallion Architecture</span>
-            <span class="skill-tag">SQL</span>
-          </div>
+    <!-- ─── Co robię ────────────────────────────────────── -->
+    <section id="co-robie" class="section-soft">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">01 — Co robię</span>
+          <h2>Łączę znajomość biznesu z&nbsp;technologią AI.</h2>
+          <p class="section-lead">
+            Zaczynam od pytania, gdzie w procesie ucieka czas. Dopiero potem dobieram technologię.
+          </p>
         </div>
-        <div class="skill-category skill-cat-py fade-in">
-          <h3><i class="fa-brands fa-python"></i> Python Ecosystem</h3>
-          <div class="skill-tags">
-            <span class="skill-tag">Python 3.11+</span>
-            <span class="skill-tag">Pydantic</span>
-            <span class="skill-tag">SQLAlchemy</span>
-            <span class="skill-tag">Streamlit</span>
-            <span class="skill-tag">Plotly</span>
-            <span class="skill-tag">pytest</span>
-            <span class="skill-tag">Tenacity</span>
-            <span class="skill-tag">mplsoccer</span>
-          </div>
-        </div>
-        <div class="skill-category skill-cat-web fade-in">
-          <h3><i class="fa-solid fa-robot"></i> AI-Assisted Development</h3>
-          <div class="skill-tags">
-            <span class="skill-tag">AI Coding Agents</span>
-            <span class="skill-tag">Prompt Engineering</span>
-            <span class="skill-tag">Code Review &amp; Debugging</span>
-            <span class="skill-tag">AI-Driven Architecture</span>
-            <span class="skill-tag">Rapid Prototyping with AI</span>
-          </div>
-        </div>
-        <div class="skill-category skill-cat-devops fade-in">
-          <h3><i class="fa-brands fa-docker"></i> DevOps &amp; Tools</h3>
-          <div class="skill-tags">
-            <span class="skill-tag">Docker</span>
-            <span class="skill-tag">Docker Compose</span>
-            <span class="skill-tag">Git / GitHub</span>
-            <span class="skill-tag">Metabase</span>
-            <span class="skill-tag">AWS RDS</span>
-          </div>
+        <div class="cards">
+          <article class="card reveal">
+            <span class="card-num">A</span>
+            <h3>Asystenci i agenci AI</h3>
+            <p>
+              Projektuję asystentów, którzy rozmawiają z klientem na czacie lub przez telefon.
+              Ustalam, skąd biorą wiedzę, czego nie wolno im obiecywać i kiedy rozmowę przejmuje człowiek.
+            </p>
+            <p class="example">Przykład: <span>asystent zakupowy w sklepie internetowym, ankieta głosowa po dostawie</span></p>
+          </article>
+          <article class="card reveal">
+            <span class="card-num">B</span>
+            <h3>Automatyzacja procesów</h3>
+            <p>
+              Opisuję proces razem z ludźmi, którzy go wykonują. Potem usuwam ręczne przepisywanie,
+              sprawdzanie i dopytywanie, często w narzędziach, z których firma już korzysta.
+            </p>
+            <p class="example">Przykład: <span>automatyczne powiadomienia o dostawie brakującego towaru</span></p>
+          </article>
+          <article class="card reveal">
+            <span class="card-num">C</span>
+            <h3>Wiarygodne dane dla AI</h3>
+            <p>
+              Bez dobrych danych AI nie podpowie dobrych decyzji. Porządkuję dane z systemu sprzedażowego, uzupełniam braki i przygotowuję stały eksport dla kolejnych projektów.
+            </p>
+            <p class="example">Przykład: <span>uporządkowane dane pod prognozę zakupów i monitoring cen</span></p>
+          </article>
+          <article class="card reveal">
+            <span class="card-num">D</span>
+            <h3>Szkolenia z AI na codziennych zadaniach</h3>
+            <p>
+              Uczę pracowników korzystania z AI na zadaniach, które wykonują na co dzień. Każde szkolenie kończy się gotowym usprawnieniem, a nie tylko prezentacją.
+            </p>
+            <p class="example">Przykład: <span>opisy produktów, prognoza zamówień, arkusz śledzenia importu</span></p>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ─── Projects ────────────────────────────────────── -->
-  <section id="projects">
-    <div class="container">
-      <h2 class="section-title fade-in">Featured Projects</h2>
-      <p class="section-subtitle fade-in">Real-world applications built from scratch</p>
-
-      <div class="projects-list">
-
-        <!-- Project 0: Trading Process Automation -->
-        <div class="project-card fade-in"
-          style="border-color: rgba(34, 197, 94, 0.5); box-shadow: 0 4px 20px rgba(34, 197, 94, 0.05);">
-          <div class="project-card-inner">
-            <div class="project-info">
-              <span class="project-label">Full-Stack Workflow Automation</span>
-              <h3>Trading Process Automation (TAP)</h3>
+    <!-- ─── Obecnie ─────────────────────────────────────── -->
+    <section id="obecnie">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">02 — Czym zajmuję się teraz</span>
+          <h2>Wdrażam AI w&nbsp;firmie dystrybucyjnej.</h2>
+          <p class="section-lead">
+            W firmie zajmującej się dystrybucją zaopatrzenia dla placówek medycznych prowadzę równolegle
+            10 projektów AI i automatyzacji. Każdy ma osobę odpowiedzialną po stronie firmy, określony cel i miernik. Oto wybrane z nich.
+          </p>
+        </div>
+        <ul class="now-list">
+          <li class="reveal">
+            <span class="now-area">E-commerce</span>
+            <div>
+              <h3>Asystent AI w sklepie internetowym</h3>
               <p>
-                A locally deployed decision-support system for intraday Futures trading.
-                Replacing a manual workflow with this platform <strong>reduced my daily preparation and review time from
-                  2 hours to 15 minutes</strong> and
-                <strong>increased my process goals completion by 40%</strong> by helping maintain focus on the right
-                context.
+                Czat, który pomaga klientowi znaleźć właściwy produkt: pokazuje karty produktów, proponuje zamienniki, a przy trudnych pytaniach przekazuje rozmowę konsultantowi.
+                Skuteczność mierzę na tym samym zestawie 30 pytań klientów przed zmianami i po nich.
               </p>
-              <p style="margin-bottom: 20px; line-height: 1.7; color: var(--text-dim); font-size: .9rem;">
-                The Python/FastAPI backend automatically ingests Sierra Chart exports and market data to generate
-                self-contained HTML pre-market reports.
-                During live sessions, a background poller evaluates the market regime via a weighted rules engine,
-                displayed on a React/Tailwind SPA.
-                Post-session, it imports trade logs and auto-tags them against session snapshots using SQLite
-                feature-store rules.
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="now-area">Obsługa klienta</span>
+            <div>
+              <h3>Agent głosowy: ankieta satysfakcji po dostawie</h3>
+              <p>
+                Agent AI dzwoni do klienta po dostawie i pyta o ocenę. Porównałem oferty sześciu dostawców
+                i zbudowałem prototyp własnego agenta. Cel: stały pomiar satysfakcji bez dodatkowej pracy zespołu.
               </p>
-              <div class="project-tech">
-                <span>Python 3.11+</span>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="now-area">Zakupy</span>
+            <div>
+              <h3>Powiadomienia o brakującym towarze i prognoza popytu</h3>
+              <p>
+                Gdy brakujący towar trafia do magazynu, handlowiec i obsługa dostają informację automatycznie,
+                bez dopytywania. Równolegle powstaje pierwsza wersja prognozy, która podpowiada,
+                ile towaru zamówić i kiedy.
+              </p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="now-area">Dane</span>
+            <div>
+              <h3>Porządkowanie danych i monitoring cen</h3>
+              <p>
+                Porządkuję dane w systemie sprzedażowym: ceny, terminy dostaw, nazwy towarów u dostawców.
+                Na tych danych opierają się prognoza zakupów i cotygodniowe porównanie cen rynkowych.
+              </p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="now-area">Cała firma</span>
+            <div>
+              <h3>Wdrożenie asystenta AI i szkolenia</h3>
+              <p>
+                Szkolę pracowników na ich codziennych zadaniach. Pierwsze efekty: automatyczne opisy produktów,
+                prognoza zamówień, prostszy arkusz śledzenia importu, zbieranie danych ze sklepów internetowych.
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ─── Projekty ────────────────────────────────────── -->
+    <section id="projekty" class="section-soft">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">03 — Projekty własne</span>
+          <h2>Cztery projekty, które wykonałem samodzielnie.</h2>
+          <p class="section-lead">
+            Tu mogę pokazać kod i działające wersje demonstracyjne. Układ jest zawsze ten sam: problem, rozwiązanie, wynik.
+          </p>
+        </div>
+
+        <div class="cases">
+
+          <!-- Projekt 1: TAP -->
+          <article class="case case-featured reveal">
+            <div class="case-body">
+              <span class="case-tag">Automatyzacja procesu</span>
+              <h3>Trading Process Automation: z&nbsp;2 godzin do 15 minut dziennie</h3>
+              <dl>
+                <dt>Problem</dt>
+                <dd>
+                  Przygotowanie do sesji na rynku kontraktów terminowych i analiza po niej zajmowały mi 2 godziny dziennie. Wszystko robiłem ręcznie w Notion i arkuszach.
+                </dd>
+                <dt>Rozwiązanie</dt>
+                <dd>
+                  System wspomagający podejmowanie decyzji. Przed sesją sam zbiera dane i tworzy raport.
+                  W trakcie sesji co dwie minuty ocenia stan rynku według zestawu reguł z wagami.
+                  Po sesji importuje transakcje i sam je opisuje na podstawie zapisanego kontekstu rynku.
+                </dd>
+                <dt>Wynik</dt>
+                <dd class="result">
+                  Czas przygotowania i analizy: <b>2 h → 15 min</b> dziennie.
+                  Realizacja celów procesowych: <b>+40%</b>.
+                </dd>
+              </dl>
+              <div class="chips">
+                <span>Python</span>
                 <span>FastAPI</span>
-                <span>React 19</span>
-                <span>Tailwind CSS 4</span>
+                <span>React</span>
                 <span>SQLite</span>
-                <span>pandas</span>
-                <span>yfinance</span>
                 <span>pytest</span>
               </div>
-              <div class="project-links" style="margin-top: 16px; align-items: center;">
-                <a href="https://github.com/KwachuQ/trading_automation_process_demo" target="_blank" rel="noopener">
-                  <i class="fa-brands fa-github"></i> Source Code
-                </a>
+              <div class="case-links">
                 <a href="https://trading-automation-process-demo.vercel.app/" target="_blank" rel="noopener"
-                  class="btn btn-primary" style="padding: 10px 20px; font-size: .85rem;">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i> View Live Demo
-                </a>
+                  class="btn btn-primary btn-small">Zobacz demo ↗</a>
+                <a href="https://github.com/KwachuQ/trading_automation_process_demo" target="_blank"
+                  rel="noopener">Kod na GitHubie ↗</a>
               </div>
             </div>
-            <div class="project-visual">
-              <div class="project-diagram">
-                <span class="accent">Sierra Chart & Market Data</span>
-                <span class="dim">│</span>
-                <span class="dim">▼</span>
-                <span class="yellow">[ FastAPI Backend ]</span> ── Polling & Rules Engine
-                <span class="dim">│</span>
-                <span class="dim">▼</span>
-                <span class="green">React SPA</span> ── Dashboard & Reports
-                <span class="dim">│</span>
-                <span class="dim">▼</span>
-                <span class="red">SQLite</span> ── Auto-tagged Trade Export
-              </div>
+            <div class="flow" aria-label="Schemat działania">
+              <p class="flow-title">Jak to działa</p>
+              <ol>
+                <li><strong>Dane z platformy i rynku</strong>eksporty Sierra Chart, zmienność, kalendarz</li>
+                <li><strong>Raport przed sesją</strong>kluczowe poziomy cenowe i sytuacja na rynku</li>
+                <li><strong>Ocena rynku w trakcie sesji</strong>reguły sprawdzane co 2 minuty</li>
+                <li><strong>Panel</strong>stan rynku i scenariusze na sesję</li>
+                <li><strong>Analiza po sesji</strong>transakcje opisane automatycznie</li>
+              </ol>
             </div>
-          </div>
-        </div>
+          </article>
 
-        <!-- Project 1: Football Data Pipeline -->
-        <div class="project-card fade-in">
-          <div class="project-card-inner">
-            <div class="project-info">
-              <span class="project-label">Data Engineering</span>
-              <h3>Football Data Pipeline</h3>
-              <p>
-                End-to-end ELT pipeline for ingesting, modeling, and serving football statistics
-                from the SofaScore API. Uses a <strong>medallion architecture</strong> (Bronze &rarr; Silver &rarr;
-                Gold)
-                orchestrated with Airflow, stored in MinIO/PostgreSQL, and transformed via dbt.
-                Supports 20+ European leagues with both historical backfill and incremental
-                daily updates. Produces 13 analytical mart tables for BI exploration.
-              </p>
-              <div class="project-tech">
+          <!-- Projekt 2: AI Upskill Learning Site -->
+          <article class="case reveal">
+            <div class="case-body">
+              <span class="case-tag">Agenci AI · Modele językowe</span>
+              <h3>Generator stron do nauki: wystarczy podać temat</h3>
+              <dl>
+                <dt>Problem</dt>
+                <dd>
+                  Do rozmowy technicznej przygotowywałem się z własnoręcznie przygotowanej strony z pytaniami. Przy każdym nowym temacie musiałem tworzyć ją od zera.
+                </dd>
+                <dt>Rozwiązanie</dt>
+                <dd>
+                  Dziewięciu agentów AI, którzy pracują jeden po drugim. Trzech pisze i sprawdza treść, trzech tworzy quiz, trzech prowadzi próbną rozmowę i ocenia odpowiedzi. Każdy agent korzysta z najtańszego modelu, który poradził sobie z danym zadaniem. Zanim cokolwiek trafi na stronę, dwukrotnie to zatwierdzam.
+                  Całość opisują trzy specyfikacje i 47 testów.
+                </dd>
+                <dt>Wynik</dt>
+                <dd class="result">
+                  Od podania tematu do gotowego zestawu pytań w <b>2 minuty</b> za <b>0,02 USD</b>
+                  (pierwsze uruchomienie, 8 pytań).
+                </dd>
+              </dl>
+              <div class="chips">
+                <span>Node.js</span>
+                <span>GPT i Gemini (EPAM DIAL)</span>
+                <span>YAML</span>
+                <span>Cloudflare Pages</span>
+                <span>Cloudflare Access</span>
+              </div>
+              <div class="case-links">
+                <span class="case-note">Projekt z programu AI w EPAM. Kod i strona są dostępne po zalogowaniu,
+                  chętnie pokażę je podczas rozmowy.</span>
+              </div>
+            </div>
+            <div class="flow" aria-label="Schemat działania">
+              <p class="flow-title">Jak to działa</p>
+              <ol>
+                <li><strong>Tytuł tematu</strong>jedno polecenie</li>
+                <li><strong>Planner</strong>proponuje sekcje i pytania</li>
+                <li class="human"><strong>Akceptacja 1</strong>czytam i poprawiam plan</li>
+                <li><strong>Author + Reviewer</strong>piszą i sprawdzają odpowiedzi</li>
+                <li><strong>Writer + Distractor + Critic</strong>tworzą quiz</li>
+                <li class="human"><strong>Akceptacja 2</strong>czytam treść i raport kosztów</li>
+                <li><strong>Publikacja</strong>strona dostępna po zalogowaniu</li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- Projekt 3: Football analytics -->
+          <article class="case reveal">
+            <div class="case-body">
+              <span class="case-tag">Przetwarzanie danych · Panel analityczny</span>
+              <h3>Platforma analityki piłkarskiej dla ponad 20 lig</h3>
+              <dl>
+                <dt>Problem</dt>
+                <dd>
+                  Chciałem porównywać drużyny z wielu lig europejskich na jednolitych, codziennie aktualizowanych danych.
+                  Surowe dane z API się do tego nie nadawały.
+                </dd>
+                <dt>Rozwiązanie</dt>
+                <dd>
+                  Automatyczne przetwarzanie danych w trzech etapach: surowe pliki, dane oczyszczone, tabele analityczne. System pobiera dane historyczne i codziennie je uzupełnia. Z tych tabel korzysta aplikacja
+                  z porównaniami drużyn, formą, wykresami radarowymi i rankingami.
+                </dd>
+                <dt>Wynik</dt>
+                <dd class="result">
+                  <b>20+ lig</b>, <b>13 tabel analitycznych</b> i panel analityczny z porównaniami drużyn.
+                </dd>
+              </dl>
+              <div class="chips">
                 <span>Python</span>
                 <span>Airflow</span>
                 <span>dbt</span>
                 <span>PostgreSQL</span>
-                <span>MinIO</span>
-                <span>Docker</span>
-                <span>Metabase</span>
-                <span>Pydantic</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/KwachuQ/Football-data-pipeline" target="_blank" rel="noopener">
-                  <i class="fa-brands fa-github"></i> Source Code
-                </a>
-              </div>
-            </div>
-            <div class="project-visual">
-              <div class="project-diagram">
-                <span class="accent">SofaScore API</span>
-                <span class="dim">│</span>
-                <span class="dim">▼</span>
-                <span class="yellow">[ Airflow ]</span> ── orchestration
-                <span class="dim">│</span>
-                <span class="dim">▼</span>
-                <span class="red">Bronze</span> ── raw JSON → MinIO
-                <span class="dim">│</span>
-                <span class="dim">▼</span>
-                <span class="yellow">Silver</span> ── cleaned → PostgreSQL
-                <span class="dim">│</span>
-                <span class="dim">▼</span>
-                <span class="green">Gold</span> ── dbt marts (13 tables)
-                <span class="dim">│</span>
-                <span class="dim">▼</span>
-                <span class="accent">Metabase</span> ── dashboards &amp; BI
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 2: Football Dashboard App -->
-        <div class="project-card fade-in">
-          <div class="project-card-inner">
-            <div class="project-info">
-              <span class="project-label">Data Visualization &amp; Web App</span>
-              <h3>Football Analytics Dashboard</h3>
-              <p>
-                A Streamlit-based web application for visualizing football analytics, team
-                performance, match predictions, and league insights. Features multi-league support,
-                interactive radar charts, head-to-head comparisons, form tracking, and
-                league percentile rankings. <strong>Deployed live</strong> on Streamlit Cloud,
-                connected to a PostgreSQL database populated by the data pipeline above.
-              </p>
-              <div class="project-tech">
-                <span>Python</span>
                 <span>Streamlit</span>
-                <span>PostgreSQL</span>
-                <span>SQLAlchemy</span>
-                <span>Plotly</span>
-                <span>mplsoccer</span>
-                <span>Pydantic</span>
-                <span>AWS RDS</span>
+                <span>Docker</span>
               </div>
-              <div class="project-links">
-                <a href="https://github.com/KwachuQ/Football-dashboard-app" target="_blank" rel="noopener">
-                  <i class="fa-brands fa-github"></i> Source Code
-                </a>
+              <div class="case-links">
+                <a href="https://github.com/KwachuQ/Football-data-pipeline" target="_blank" rel="noopener">Kod przetwarzania danych ↗</a>
+                <a href="https://github.com/KwachuQ/Football-dashboard-app" target="_blank" rel="noopener">Kod panelu ↗</a>
               </div>
             </div>
-            <div class="project-visual">
-              <div class="project-diagram">
-                <span class="accent">┌─────────────────────────┐</span>
-                <span class="accent">│</span> <span class="green">Streamlit Dashboard</span> <span
-                  class="accent">│</span>
-                <span class="accent">├─────────────────────────┤</span>
-                <span class="accent">│</span> <span class="accent">│</span>
-                <span class="accent">│</span> <span class="yellow">📊</span> Home & League Stats <span
-                  class="accent">│</span>
-                <span class="accent">│</span> <span class="yellow">⚽</span> Fixtures & Predict. <span
-                  class="accent">│</span>
-                <span class="accent">│</span> <span class="yellow">📈</span> Team Deep Dive <span
-                  class="accent">│</span>
-                <span class="accent">│</span> <span class="yellow">⚔️</span> H2H Comparison <span
-                  class="accent">│</span>
-                <span class="accent">│</span> <span class="accent">│</span>
-                <span class="accent">│</span> <span class="dim">Radar · Plotly · Form</span> <span
-                  class="accent">│</span>
-                <span class="accent">│</span> <span class="dim">Caching · SQLAlchemy</span> <span
-                  class="accent">│</span>
-                <span class="accent">│</span> <span class="accent">│</span>
-                <span class="accent">└──────────┬──────────────┘</span>
-                <span class="dim">│</span>
-                <span class="red">PostgreSQL</span> (AWS RDS)
+            <div class="flow" aria-label="Schemat działania">
+              <p class="flow-title">Jak to działa</p>
+              <ol>
+                <li><strong>API SofaScore</strong>źródło danych</li>
+                <li><strong>Airflow</strong>uruchamia kroki o właściwej porze</li>
+                <li><strong>Dane surowe</strong>pliki JSON w MinIO</li>
+                <li><strong>Dane oczyszczone</strong>PostgreSQL</li>
+                <li><strong>Tabele analityczne</strong>13 tabel z dbt</li>
+                <li><strong>Panel analityczny</strong>Streamlit i Metabase</li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- Projekt 4: Trading Dashboard -->
+          <article class="case reveal">
+            <div class="case-body">
+              <span class="case-tag">Programowanie z agentami AI</span>
+              <h3>Trading Performance Dashboard: aplikacja napisana przez agentów AI pod moim nadzorem</h3>
+              <dl>
+                <dt>Problem</dt>
+                <dd>
+                  Potrzebowałem pełnej analizy wyników tradingu. Chciałem też sprawdzić,
+                  czy da się stworzyć kompletną aplikację, kierując pracą agentów AI, zamiast pisać cały kod samodzielnie.
+                </dd>
+                <dt>Rozwiązanie</dt>
+                <dd>
+                  Moja rola: architektura, specyfikacja, sprawdzanie wygenerowanego kodu, usuwanie błędów i kolejne poprawki.
+                  Agenci AI napisali kod aplikacji i interfejsu.
+                </dd>
+                <dt>Wynik</dt>
+                <dd class="result">
+                  Działająca aplikacja z <b>16 wskaźnikami</b>, krzywą kapitału, kalendarzem wyników
+                  i systemem oznaczania transakcji.
+                </dd>
+              </dl>
+              <div class="chips">
+                <span>Agenci AI do programowania</span>
+                <span>Python</span>
+                <span>FastAPI</span>
+                <span>React</span>
               </div>
+              <div class="case-links">
+                <a href="https://github.com/KwachuQ/trading_dashboard" target="_blank" rel="noopener">Kod na
+                  GitHubie ↗</a>
+              </div>
+            </div>
+            <div class="flow" aria-label="Schemat działania">
+              <p class="flow-title">Jak to powstało</p>
+              <ol>
+                <li class="human"><strong>Specyfikacja</strong>opisuję, co ma powstać</li>
+                <li><strong>Agent AI</strong>pisze kod</li>
+                <li class="human"><strong>Kontrola</strong>czytam i testuję wynik</li>
+                <li><strong>Poprawki</strong>agent naprawia wskazane błędy</li>
+                <li class="human"><strong>Odbiór</strong>decyduję, co trafia do aplikacji</li>
+              </ol>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Proces ──────────────────────────────────────── -->
+    <section id="proces">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">04 — Jak pracuję</span>
+          <h2>Najpierw proces, potem technologia.</h2>
+        </div>
+        <ol class="steps">
+          <li class="reveal">
+            <h3>Poznaję proces</h3>
+            <p>Rozmawiam z osobą, która na co dzień wykonuje daną pracę. Sprawdzam, gdzie ucieka czas.</p>
+            <p class="outcome">opis obecnego przebiegu pracy</p>
+          </li>
+          <li class="reveal">
+            <h3>Wybieram najbardziej użyteczne narzędzie</h3>
+            <p>Zanim powstanie kod, spisuję krótkie wymagania i jeden miernik sukcesu.</p>
+            <p class="outcome">wymagania i miernik</p>
+          </li>
+          <li class="reveal">
+            <h3>Tworzę prototyp i testuję go z użytkownikiem</h3>
+            <p>Najpierw sprawdzam narzędzia, z których firma już korzysta. Prototyp trafia do osoby, która będzie go używać.</p>
+            <p class="outcome">działająca wersja</p>
+          </li>
+          <li class="reveal">
+            <h3>Mierzę i poprawiam</h3>
+            <p>Porównuję wyniki sprzed wdrożenia i po nim. Jeśli nie widać poprawy, zmieniam rozwiązanie.</p>
+            <p class="outcome">wynik w liczbach</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ─── O mnie ──────────────────────────────────────── -->
+    <section id="o-mnie" class="section-soft">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">05 — O mnie</span>
+          <h2>Z biznesu do AI.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>
+              Zaczynałem z dala od IT. Przez <strong>15 lat</strong> pracowałem w ubezpieczeniach,
+              zarządzaniu i na rynkach finansowych. Nauczyłem się tam analizy ryzyka, systematycznego rozwiązywania problemów i podejmowania decyzji pod presją czasu.
+            </p>
+            <p>
+              Programować zacząłem z potrzeby. Okazało się, że to najprostszy sposób, żeby złożony proces zamienić w system, który można zmierzyć i ulepszyć. Pierwsze narzędzia tworzyłem na własny użytek: do tradingu i analizy danych.
+            </p>
+            <p>
+              Dziś zajmuję się tym zawodowo. W firmie dystrybucyjnej prowadzę projekty
+              <strong>AI i automatyzacji</strong>: od rozmów z pracownikami i opisu procesu,
+              przez prototyp, po wdrożenie i szkolenia.
+            </p>
+            <p>
+              Rozwijałem też umiejętności programistyczne. Ukończyłem w EPAM programy AI Technical Upskilling
+              i Python Engineering, a w ramach półrocznego mentoringu pracowałem przy realnych projektach.
+              Brałem też udział w inicjatywie AI/Run Mission 2026.
+            </p>
+            <p>
+              Mój atut: znam obie strony. Wiem, jak wygląda praca osoby, dla której powstaje narzędzie,
+              i potrafię to narzędzie zbudować.
+            </p>
+          </div>
+          <ul class="facts reveal">
+            <li><strong>Obecnie</strong><span>Wdrażanie AI i automatyzacji procesów w firmie dystrybucyjnej</span></li>
+            <li><strong>Doświadczenie</strong><span>15 lat: ubezpieczenia, zarządzanie, rynki finansowe</span></li>
+            <li><strong>Szkolenia i mentoring</strong><span>EPAM: AI Technical Upskilling, Python Engineering
+                (półroczny mentoring na realnych projektach), AI/Run Mission 2026</span></li>
+            <li><strong>Wykształcenie</strong><span>Uniwersytet Wrocławski</span></li>
+            <li><strong>Lokalizacja</strong><span>Kalisz i okolice</span></li>
+            <li><strong>Profile</strong>
+              <a href="https://www.linkedin.com/in/lukasz-kwasniewskii" target="_blank" rel="noopener">LinkedIn ↗</a>
+              &nbsp;·&nbsp;
+              <a href="https://github.com/KwachuQ" target="_blank" rel="noopener">GitHub ↗</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Umiejętności ────────────────────────────────── -->
+    <section id="umiejetnosci">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">06 — Narzędzia</span>
+          <h2>Technologie, z których korzystam.</h2>
+        </div>
+        <div class="skills">
+          <div class="reveal">
+            <h3>AI i automatyzacja</h3>
+            <div class="chips">
+              <span>Agenci AI</span>
+              <span>Claude, GPT, Gemini</span>
+              <span>Agenci głosowi (ElevenLabs)</span>
+              <span>Czatboty</span>
+              <span>Make</span>
+              <span>Projektowanie promptów</span>
+              <span>Praca według specyfikacji</span>
+              <span>Agenci AI do programowania</span>
+            </div>
+          </div>
+          <div class="reveal">
+            <h3>Python i dane</h3>
+            <div class="chips">
+              <span>Python</span>
+              <span>FastAPI</span>
+              <span>SQL</span>
+              <span>PostgreSQL</span>
+              <span>Airflow</span>
+              <span>dbt</span>
+              <span>pandas</span>
+              <span>Streamlit</span>
+              <span>pytest</span>
+            </div>
+          </div>
+          <div class="reveal">
+            <h3>Narzędzia i wdrożenia</h3>
+            <div class="chips">
+              <span>Git / GitHub</span>
+              <span>Docker</span>
+              <span>Node.js</span>
+              <span>React</span>
+              <span>Cloudflare Pages</span>
+              <span>AWS RDS</span>
+              <span>Metabase</span>
             </div>
           </div>
         </div>
-
-        <!-- Project 3: Trading Dashboard -->
-        <div class="project-card fade-in">
-          <div class="project-card-inner">
-            <div class="project-info">
-              <span class="project-label">AI-Assisted Full-Stack Application</span>
-              <h3>Trading Performance Dashboard</h3>
-              <p>
-                A high-performance web dashboard for analyzing trading results, <strong>built
-                  entirely with AI coding agents</strong>. Features 16 key performance indicators,
-                equity curves, calendar heatmaps, trade duration analysis, and an advanced
-                tagging system. Demonstrates the ability to <strong>architect, direct, and
-                  ship a complete full-stack application</strong> by leveraging AI agents —
-                from defining specifications and reviewing generated code to debugging
-                and iterating on a production-quality result.
-              </p>
-              <div class="project-tech">
-                <span>AI Agents</span>
-                <span>Prompt Engineering</span>
-                <span>Architecture Design</span>
-                <span>Code Review</span>
-                <span>Full-Stack</span>
-                <span>Python Backend</span>
-                <span>React Frontend</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/KwachuQ/trading_dashboard" target="_blank" rel="noopener">
-                  <i class="fa-brands fa-github"></i> Source Code
-                </a>
-              </div>
-            </div>
-            <div class="project-visual">
-              <div class="project-diagram">
-                <span class="accent">🤖 AI Coding Agent</span>
-                <span class="dim">│</span>
-                <span class="dim">│</span> <span class="green">Spec</span> → <span class="yellow">Prompt</span> → <span
-                  class="red">Review</span>
-                <span class="dim">│</span> <span class="green">Debug</span> → <span class="yellow">Iterate</span> →
-                <span class="red">Ship</span>
-                <span class="dim">│</span>
-                <span class="dim">▼</span>
-                <span class="accent">┌─────────────────────────┐</span>
-                <span class="accent">│</span> <span class="green">Frontend</span> <span class="dim">│</span> <span
-                  class="red">Backend</span> <span class="accent">│</span>
-                <span class="accent">│</span> React <span class="dim">│</span> FastAPI <span class="accent">│</span>
-                <span class="accent">│</span> Tailwind <span class="dim">│</span> Polars <span class="accent">│</span>
-                <span class="accent">│</span> Recharts <span class="dim">│</span> CSV Parse <span
-                  class="accent">│</span>
-                <span class="accent">└─────────────────────────┘</span>
-                <span class="dim">│</span>
-                <span class="yellow">16 KPIs · Heatmap</span>
-                <span class="yellow">Equity · Tags</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ─── GitHub ──────────────────────────────────────── -->
-  <section id="github">
-    <div class="container github-section">
-      <h2 class="section-title fade-in" style="display: block; text-align: center;">
-        GitHub Activity
-      </h2>
-      <h2 class="section-title fade-in" style="display: none;"></h2>
-      <p class="section-subtitle fade-in" style="text-align: center;">Consistent contributions across all projects</p>
-
-      <div class="github-stats fade-in">
-        <div class="github-stat">
-          <span class="number">263+</span>
-          <span class="label">Contributions (Year)</span>
+    <!-- ─── FAQ ─────────────────────────────────────────── -->
+    <section id="faq" class="section-soft">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">07 — Pytania</span>
+          <h2>Najczęstsze pytania.</h2>
         </div>
-        <div class="github-stat">
-          <span class="number">4</span>
-          <span class="label">Active Repositories</span>
-        </div>
-        <div class="github-stat">
-          <span class="number">7+</span>
-          <span class="label">Technologies Used</span>
-        </div>
-        <div class="github-stat">
-          <span class="number">2</span>
-          <span class="label">Live Deployment</span>
+        <div class="faq reveal">
+          <details>
+            <summary>Co w praktyce znaczy „napisane przez agentów AI”?</summary>
+            <p>
+              Agent AI do programowania to narzędzie oparte na modelu językowym, który sam pisze i poprawia kod.
+              Ja decyduję, co ma powstać: piszę specyfikację, czytam wynik, uruchamiam testy i odrzucam to,
+              co nie spełnia wymagań. Za efekt odpowiadam ja.
+            </p>
+          </details>
+          <details>
+            <summary>Czy Twoje projekty korzystają z AI, czy AI tylko pomaga je tworzyć?</summary>
+            <p>
+              Jedno i drugie. W pracy wdrażam asystenta na czacie i agenta głosowego.
+              W generatorze stron do nauki dziewięciu agentów AI pisze treść i tworzy quiz.
+              Część projektów to automatyzacja i dane: tam AI pomaga przy ich tworzeniu, a samo narzędzie działa na regułach.
+            </p>
+          </details>
+          <details>
+            <summary>Skąd wiesz, że odpowiedzi modelu są poprawne?</summary>
+            <p>
+              Nie zakładam, że są. Każdy agent ma jedno wąskie zadanie, a jego wynik sprawdza drugi agent.
+              Przed publikacją czytam całość sam. W praktyce właśnie na tym etapie wyłapałem dwa błędy
+              w terminologii, które automatyczny recenzent przepuścił.
+            </p>
+          </details>
+          <details>
+            <summary>Nie masz wykształcenia informatycznego. Czy to przeszkoda?</summary>
+            <p>
+              Programowania nauczyłem się sam. Potem przez pół roku uczyłem się pod okiem mentora w EPAM,
+              gdzie pracowałem przy realnych projektach. Doświadczenie biznesowe traktuję jako atut:
+              szybciej rozumiem, czego naprawdę potrzebuje użytkownik narzędzia.
+            </p>
+          </details>
         </div>
       </div>
+    </section>
 
-      <div class="github-graph fade-in">
-        <a href="https://github.com/KwachuQ" target="_blank" rel="noopener">
-          <img src="https://ghchart.rshah.org/22C55E/KwachuQ" alt="KwachuQ's GitHub contribution chart" loading="lazy">
-        </a>
+    <!-- ─── Kontakt ─────────────────────────────────────── -->
+    <section id="kontakt" class="contact">
+      <div class="container reveal">
+        <span class="eyebrow">08 — Kontakt</span>
+        <h2>Porozmawiajmy o&nbsp;pracy Twojego zespołu.</h2>
+        <p class="section-lead">
+          Napisz, co zajmuje Twojemu zespołowi za dużo czasu. Odpowiem, czy i jak można to skrócić.
+        </p>
+        <div class="contact-actions">
+          <a href="mailto:lkwasniewskii@gmail.com?subject=Rozmowa%20o%20wsp%C3%B3%C5%82pracy"
+            class="btn btn-primary">Napisz e-mail</a>
+          <a href="https://www.linkedin.com/in/lukasz-kwasniewskii" target="_blank" rel="noopener"
+            class="btn btn-outline">LinkedIn ↗</a>
+          <a href="https://github.com/KwachuQ" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
+        </div>
+        <p class="contact-mail">lkwasniewskii@gmail.com</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ─── Contact / Footer ────────────────────────────── -->
-  <section id="contact">
-    <div class="container" style="text-align: center;">
-      <h2 class="section-title fade-in" style="display: block; text-align: center;">
-        Let's Connect
-      </h2>
-      <h2 class="section-title fade-in" style="display: none;"></h2>
-      <p class="section-subtitle fade-in" style="text-align: center;">
-        Interested in working together? Feel free to reach out.
-      </p>
-
-      <!-- Contact Form -->
-      <form class="contact-form fade-in" id="contact-form">
-        <input type="text" name="name" placeholder="Your Name" required>
-        <input type="email" name="email" placeholder="Your Email" required>
-        <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
-        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
-          <i class="fa-solid fa-paper-plane"></i> Send Message
-        </button>
-        <p id="form-status" style="margin-top: 12px; font-size: .85rem;"></p>
-      </form>
-
-      <div class="fade-in" style="margin-top: 24px;">
-        <span style="color: var(--text-dim); font-size: .85rem;">or reach me directly at</span><br>
-        <a href="mailto:lkwasniewskii@gmail.com" style="font-family: var(--mono); font-size: .95rem;">
-          lkwasniewskii@gmail.com
-        </a>
-      </div>
-
-      <div class="fade-in" style="margin-top: 24px;">
-        <a href="https://github.com/KwachuQ" target="_blank" rel="noopener" class="btn btn-outline">
-          <i class="fa-brands fa-github"></i> View My GitHub
-        </a>
-      </div>
-    </div>
-  </section>
+  </main>
 
   <footer>
     <div class="container">
-      <div class="footer-links">
-        <a href="https://github.com/KwachuQ" target="_blank" rel="noopener" title="GitHub">
-          <i class="fa-brands fa-github"></i>
-        </a>
-        <a href="https://github.com/KwachuQ/Football-dashboard-app" target="_blank" rel="noopener"
-          title="Football Dashboard">
-          <i class="fa-solid fa-futbol"></i>
-        </a>
-      </div>
-      <p>&copy; 2026 Łukasz Kwaśniewski. Built with HTML, CSS &amp; curiosity.</p>
+      <p>&copy; 2026 Łukasz Kwaśniewski · AI Solutions Engineer</p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/lukasz-kwasniewskii" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/KwachuQ" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="mailto:lkwasniewskii@gmail.com">E-mail</a></li>
+      </ul>
     </div>
   </footer>
 
-  <!-- ─── Scripts ─────────────────────────────────────── -->
   <script>
-    // Mobile nav toggle
-    document.querySelector('.nav-toggle').addEventListener('click', () => {
-      document.getElementById('nav-menu').classList.toggle('open');
-    });
-
-    // Close nav on link click
-    document.querySelectorAll('#nav-menu a').forEach(link => {
-      link.addEventListener('click', () => {
-        document.getElementById('nav-menu').classList.remove('open');
-      });
-    });
-
-    // Scroll animations
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-    // Contact form → mailto fallback
-    document.getElementById('contact-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = e.target.name.value.trim();
-      const email = e.target.email.value.trim();
-      const message = e.target.message.value.trim();
-      const subject = encodeURIComponent(`Portfolio Contact from ${name}`);
-      const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
-      window.location.href = `mailto:lkwasniewskii@gmail.com?subject=${subject}&body=${body}`;
-      document.getElementById('form-status').textContent = 'Opening your email client…';
-      document.getElementById('form-status').style.color = 'var(--accent)';
-    });
+    // Delikatne pojawianie się sekcji przy przewijaniu
+    const items = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+      items.forEach((el) => observer.observe(el));
+    } else {
+      items.forEach((el) => el.classList.add('visible'));
+    }
   </script>
 </body>
 
